@@ -135,8 +135,14 @@ def dashboard():
 def root(): return FileResponse('frontend/index.html')
 app.mount('/ui',StaticFiles(directory='frontend'),name='ui')
 
+@app.get('/api/artifact/{kind}')
+def artifact(kind:str):
+    files={'config':'configs/run.json','tests':'reports/tests.json','experiment':'experiments/WO03.json','docs':'docs/AI.md'}
+    if kind not in files: raise HTTPException(404)
+    return FileResponse(files[kind],media_type='text/plain; charset=utf-8')
 if __name__=='__main__':
     for name,schema in [('pair',Pair.model_json_schema()),('report',Result.model_json_schema()),('openapi',app.openapi())]:
         Path('schemas').mkdir(exist_ok=True)
         Path('schemas/'+name+'.json').write_text(json.dumps(schema,ensure_ascii=False,indent=2),'utf8')
+
 
