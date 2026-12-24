@@ -1,0 +1,113 @@
+{
+  "report": {
+    "event": {
+      "product_id": "PUMP-0128",
+      "batch_id": "B-03",
+      "inspection_id": "QC-f83f5094b814",
+      "pairing_type": "synthetic",
+      "evidence": [
+        {
+          "product_id": "PUMP-0128",
+          "batch_id": "B-03",
+          "inspection_id": "QC-f83f5094b814",
+          "modality": "vision",
+          "case_id": "D03_00185",
+          "score": 0.9742192943770273,
+          "threshold": 0.5,
+          "version": "03.1.0"
+        },
+        {
+          "product_id": "PUMP-0128",
+          "batch_id": "B-03",
+          "inspection_id": "QC-f83f5094b814",
+          "modality": "dimension",
+          "case_id": "D03_00185",
+          "score": 1.6000000000000014,
+          "threshold": 0.1,
+          "version": "03.1.0"
+        },
+        {
+          "product_id": "PUMP-0128",
+          "batch_id": "B-03",
+          "inspection_id": "QC-f83f5094b814",
+          "modality": "audio",
+          "case_id": "D04_00148",
+          "score": 14.97913875579834,
+          "threshold": 23.080313549041726,
+          "version": "03.2.0"
+        }
+      ]
+    },
+    "fusion": {
+      "flags": {
+        "vision": true,
+        "dimension": true,
+        "audio": false
+      },
+      "features": {
+        "vision": 0.6608374331369139,
+        "dimension": 0.9411764705882354,
+        "audio": 0.3935721049221043
+      },
+      "risk": 0.692139764191174,
+      "reasons": [
+        "模态冲突"
+      ],
+      "decision": "待复核",
+      "version": "03.3.0",
+      "release_allowed": false
+    },
+    "citations": [
+      {
+        "id": "VIS-01",
+        "excerpt": "检查铸件边缘和表面，换光复拍以排除阴影。"
+      },
+      {
+        "id": "DIM-02",
+        "excerpt": "核查工作平面与标定比例，再用经校验的量具复测。"
+      },
+      {
+        "id": "QC-04",
+        "excerpt": "隔离样件，核对三项证据并通知质检人员复核。"
+      }
+    ],
+    "advice": "[VIS-01] 检查铸件边缘和表面，换光复拍以排除阴影。 [DIM-02] 核查工作平面与标定比例，再用经校验的量具复测。 [QC-04] 隔离样件，核对三项证据并通知质检人员复核。",
+    "vlm_status": "ok",
+    "observation": "urn shaped metal component",
+    "version": "03.4.0",
+    "kb_version": "demo-1",
+    "model": "moondream",
+    "review_required": true
+  },
+  "dimension": {
+    "value_mm": 51.6,
+    "target_mm": 50,
+    "tolerance_mm": 0.1,
+    "mm_px": 0.2,
+    "deviation_mm": 1.6000000000000014,
+    "ng": true,
+    "circle": [
+      160.20001220703125,
+      144.60000610351562,
+      129.0
+    ],
+    "size": [
+      1,
+      300,
+      300
+    ],
+    "calibration": "synthetic"
+  },
+  "created_at": "2026-12-24T01:17:28.686741+00:00",
+  "experiment": "WO03-FROZEN-01",
+  "source_indices": {
+    "vision_index": 80,
+    "audio_index": 0,
+    "product_id": "PUMP-0128",
+    "batch_id": "B-03",
+    "mm_px": 0.2,
+    "target": 50.0,
+    "tolerance": 0.1,
+    "use_vlm": true
+  }
+}

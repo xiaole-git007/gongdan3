@@ -30,11 +30,12 @@ with sync_playwright() as p:
     t.reload()
     t.wait_for_selector('table')
     t.locator('nav button').nth(6).click()
-    t.click('text=打开')
+    t.locator('text=打开').first.click()
     assert t.evaluate('x.reviews.length')==1
     t.set_viewport_size({'width':390,'height':844})
     assert t.evaluate('document.body.scrollWidth')<=390
     assert not errors,errors
     print('PASS dashboard, run, 8 routes, review, JSON, print, reload, mobile')
     b.close()
+
 
