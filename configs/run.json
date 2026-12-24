@@ -1,0 +1,1 @@
+{"experiment":"WO03-FROZEN-01","seed":42,"dataset_version":"v1.0","split_sha256":"d692b9bf11afde7dc5de4c8126cb1a41e10f0c75576d9f4b393b8719d14cf698","target_mm":50,"tolerance_mm":0.1,"demo_mm_px":0.2,"hough":{"dp":1.2,"param1":90,"param2":32,"min_radius":0.32,"max_radius":0.49}}
