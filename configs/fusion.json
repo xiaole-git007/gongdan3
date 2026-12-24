@@ -1,0 +1,1 @@
+{"version":"03.3.0","weights":{"vision":0.4,"dimension":0.35,"audio":0.25},"min_margin":0.1,"risk_threshold":0.5,"pairing_type":"synthetic"}
