@@ -3,7 +3,7 @@ const keys=['vision','dimension','audio'],datasets=['PCB 缺陷检测','螺丝�
 function save(){localStorage.qc03events=JSON.stringify(records)}
 function popup(title,html){dialog.innerHTML=head(7,title,btn('✕','dialog.close()'))+html;dialog.showModal()}
 function setup(){
- popup('新建联合检测','<div class="note">使用冻结样本索引。D03 和 D04 无同步证明，标定比例为演示值。</div><form><div class="grid two">'+
+ popup('新建联合检测','<a href="/?mode=local#upload">使用自己的文件进行本地筛查 ›</a><div class="note">使用冻结样本索引。D03 和 D04 无同步证明，标定比例为演示值。</div><form><div class="grid two">'+
  [['产品 ID','product_id','PUMP-0128'],['批次 ID','batch_id','B-03'],['铸件索引 0–159','vision_index',80],['录音索引 0–199，留空测试缺失','audio_index',0],['比例 mm/px','mm_px',0.2],['标准外径 mm','target',50],['公差 ± mm','tolerance',0.1]].map(([l,k,v],i)=>'<label>'+l+'<input name="'+k+'" value="'+v+'" '+(i===3?'':'required ')+(i<2?'pattern="[A-Za-z0-9_\\-]{1,48}"':'type="number" '+(i<4?'min="0" max="'+(i===2?159:199)+'"':'min="0.00001" step="any"'))+'></label>').join('')+
  '<label>视觉语言模型<select name="use_vlm"><option value="1">本地 Moondream</option><option value="0">禁用</option></select></label></div><button class="mt primary">开始检测</button></form>')
  $('form').onsubmit=e=>{e.preventDefault();let q=Object.fromEntries(new FormData(e.target));if(q.audio_index==='')q.audio_index=null;dialog.close();run(q)}
@@ -59,12 +59,10 @@ async function inspect(d){
 }
 function go(p){
  if(busy)return
- page=p;$('aside').classList.remove('open')
- $('nav').innerHTML=names.map((s,i)=>({0:'<div>工作空间</div>',1:'<div>算法模块</div>',5:'<div>质量管理</div>'}[i]||'')+btn(icon(i)+s+(i>0&&i<5?'<span>03-'+i+'</span>':''),'go('+i+')',p===i?'on':'')).join('')
- $('#crumb').textContent=names[p]
+ page=p;navigation(p)
  let h='<div class="row between"><h1>'+(p?names[p]:'综合质检工作台')+'</h1><div class="row">'+(p===5?btn('导出 JSON','download()','')+btn('打印 / PDF','print()','primary'):btn(icon(8)+'新建检测','setup()','primary'))+'</div></div>'
- if(p===7)h+=dashboard()
- else if(p===6)h+='<div class="box mt">'+table(['产品','检测事件','初判','复核',''],records.map((y,i)=>[esc(y.report.event.product_id),esc(y.report.event.inspection_id),y.report.fusion.decision,y.reviews.length,btn('打开','x=records['+i+'];go(0)')]))+'</div>'
+ if(p===7)h+=dashboard()+'<div class="box mt row wrap"><b>本地工具</b><a href="/?mode=local#upload">上传图像与录音</a><a href="/?mode=local">6 个模拟案例</a><a href="/?mode=local#references">25 个原型页面</a></div>'
+ else if(p===6)h+='<div class="note">这里显示模型推理记录。<a href="/?mode=local#history">查看本地筛查记录 ›</a></div><div class="box mt">'+table(['产品','检测事件','初判','复核',''],records.map((y,i)=>[esc(y.report.event.product_id),esc(y.report.event.inspection_id),y.report.fusion.decision,y.reviews.length,btn('打开','x=records['+i+'];go(0)')]))+'</div>'
  else if(!x)h+='<div class="note">请先新建检测</div>'
  else{
  let r=x.report,e=r.event,f=r.fusion

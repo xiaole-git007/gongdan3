@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>工单03-2 · 任务总览</title><style>
+:root{--blue:#2f6fed;--navy:#1a2942;--ink:#1e293b;--mut:#64748b;--line:#e2e8f0;--bg:#f4f6f9;--green:#16a34a;--soft:#eef3fb;--red:#dc2626}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;font-size:14px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.app{display:flex;height:100vh;padding-top:30px}
+.pagetab{position:fixed;top:0;left:0;height:30px;line-height:30px;padding:0 18px;background:var(--blue);color:#fff;font-weight:600;font-size:14px;z-index:30;border-radius:0 4px 0 0;letter-spacing:.2px}
+.side{width:158px;flex:0 0 158px;background:var(--navy);color:#cbd5e1;padding-top:4px}
+.brand{font-size:11px;color:#8fa3c0;padding:8px 12px 10px;line-height:1.35;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:6px}
+.brand b{display:block;color:#fff;font-size:12px;letter-spacing:.3px}
+.nav{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;font-size:13px;color:#c9d6e8;white-space:nowrap}
+.nav:hover{background:rgba(255,255,255,.06)}
+.nav.on{background:#2b6ed8;color:#fff;font-weight:600}
+.nav i{width:14px;height:14px;flex:0 0 14px;border:1.5px solid currentColor;border-radius:3px;position:relative;opacity:.9}
+.nav i:after{content:"";position:absolute;inset:3px;border:1px solid currentColor;border-radius:1px;opacity:.55}
+.main{flex:1;min-width:0;background:var(--bg);display:flex;flex-direction:column}
+.top{height:48px;flex:0 0 48px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 18px;font-size:13px;color:var(--mut)}
+.proj{border:1px solid var(--line);border-radius:3px;padding:5px 10px;background:#fff;min-width:230px;display:flex;justify-content:space-between}
+.ava{width:27px;height:27px;border-radius:50%;background:#dbe6f6;display:grid;place-items:center;font-size:11px;color:#334155}
+.wrap{flex:1;min-height:0;overflow:hidden;padding:13px 18px 6px;display:flex;flex-direction:column;gap:9px}
+.honest{height:26px;flex:0 0 26px;border-top:1px solid var(--line);background:#fff;color:#64748b;font-size:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.honest b{color:#b45309;font-weight:500}
+.lead{display:flex;align-items:baseline;gap:12px;flex:0 0 auto}
+.lead h1{font-size:18px;margin:0;letter-spacing:.2px}
+.lead p{margin:0;color:var(--mut);font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ch{height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;background:#fff}
+.cr{font-size:12px;color:var(--mut);font-weight:400}
+.cb{padding:10px 12px;min-height:0;overflow:hidden;flex:1}
+.mock{display:inline-block;font-size:10px;color:#b45309;border:1px solid #fcd34d;background:#fffbeb;border-radius:2px;padding:0 3px;line-height:15px;vertical-align:1px;margin-left:4px;font-weight:400}
+.grid{display:grid;gap:9px;min-height:0}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g6{grid-template-columns:repeat(6,1fr)}
+.task{position:relative;padding:9px 11px 8px}
+.task .ttl{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;margin-bottom:7px}
+.dot{width:17px;height:17px;border-radius:3px;display:grid;place-items:center;color:#fff;font-size:10px;flex:0 0 17px}
+.task ul{margin:0;padding-left:16px;color:#334155;font-size:12px;line-height:1.7}
+.task .ft{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);font-size:11px;color:var(--mut)}
+.metric{padding:9px 10px;text-align:center}
+.metric .lb{font-size:12px;color:var(--mut);white-space:nowrap}
+.metric .vl{font-size:21px;font-weight:600;margin:3px 0 1px;color:#1d4ed8;letter-spacing:.4px}
+.metric .vl.tx{font-size:14px;color:#475569;padding:5px 0}
+.metric .sb{font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.tbl th{text-align:left;font-weight:600;color:#475569;background:#f8fafc;padding:5px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:5px 7px;border-bottom:1px solid #eef2f7;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .hl{background:#f0f6ff}
+.tbl.tight td{padding:3px 7px}
+.tbl.tight th{padding:4px 7px}
+.pill{display:inline-block;font-size:10px;padding:1px 5px;border-radius:2px;line-height:15px}
+.pill.g{background:#dcfce7;color:#15803d}
+.pill.b{background:#dbeafe;color:#1d4ed8}
+.pill.n{background:#f1f5f9;color:#64748b}
+.pill.o{background:#fef3c7;color:#92400e}
+.pill.r{background:#fee2e2;color:#b91c1c}
+.kvs{font-size:12px}
+.kvs div{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px solid #f1f5f9;gap:8px}
+.kvs div:last-child{border:0}
+.kvs span{color:var(--mut)}
+.kvs b{font-weight:500;text-align:right}
+.cfg{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 10px;flex:0 0 auto;flex-wrap:wrap}
+.fld{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.sel{border:1px solid #cbd5e1;border-radius:3px;background:#fff;padding:5px 20px 5px 8px;color:#1e293b;font-size:12px;min-width:118px;position:relative}
+.sel:after{content:"▾";position:absolute;right:7px;color:#94a3b8}
+.ok{color:#15803d;font-size:12px;display:flex;align-items:center;gap:4px}
+.ok i{width:13px;height:13px;border-radius:50%;background:#dcfce7;color:#15803d;display:grid;place-items:center;font-style:normal;font-size:9px}
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:3px;padding:6px 12px;font-size:12px;cursor:pointer}
+.btn.lt{background:#fff;color:var(--blue)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);flex:0 0 29px;height:29px;align-items:end}
+.tab{padding:5px 12px;font-size:12px;color:var(--mut);border:1px solid transparent;border-bottom:0;border-radius:3px 3px 0 0;cursor:pointer}
+.tab.on{background:#fff;border-color:var(--line);color:var(--blue);font-weight:600;margin-bottom:-1px}
+.imgbox{position:relative;background:#0f172a;border-radius:3px;overflow:hidden;height:196px;display:grid;place-items:center}
+.imgbox img{width:100%;height:100%;object-fit:contain}
+.imgbox .cap{position:absolute;left:7px;top:6px;color:#e2e8f0;font-size:11px;background:rgba(15,23,42,.62);padding:2px 6px;border-radius:2px}
+.heat{position:absolute;left:32%;top:28%;width:36%;height:38%;border-radius:50%;background:radial-gradient(circle,rgba(239,68,68,.92) 0%,rgba(245,158,11,.7) 38%,rgba(56,189,248,.2) 72%,transparent 100%);mix-blend-mode:screen}
+.gcam{position:absolute;left:24%;top:22%;width:44%;height:48%;border-radius:48% 42% 55% 45%;background:radial-gradient(ellipse,rgba(239,68,68,.85) 0%,rgba(245,158,11,.62) 42%,rgba(56,189,248,.15) 76%,transparent 100%);mix-blend-mode:screen}
+.box{position:absolute;border:1.5px solid #f87171;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.box b{position:absolute;top:-15px;left:-1px;background:#f87171;color:#fff;font-size:9px;padding:1px 4px;white-space:nowrap}
+.rule{position:absolute;left:14%;bottom:16%;width:64%;height:1px;background:#fbbf24;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.rule:before,.rule:after{content:"";position:absolute;top:-4px;width:1px;height:9px;background:#fbbf24}
+.rule:before{left:0}.rule:after{right:0}
+.imglab{font-size:12px;color:#475569;margin-bottom:5px;font-weight:500}
+.pr{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid #f1f5f9}
+.pr:last-child{border:0}
+.pr span{color:var(--mut)}
+.pr b{font-weight:500}
+.pred{text-align:center}
+.pred .big{font-size:17px;font-weight:600;color:#1d4ed8;margin-bottom:6px}
+.bar{height:6px;background:#e2e8f0;border-radius:3px;margin:5px 0 2px}
+.bar i{display:block;height:6px;background:#3b82f6;border-radius:3px;width:30%}
+.rn{display:flex;justify-content:space-between;font-size:11px;color:#94a3b8}
+.code{font-family:"SFMono-Regular",Consolas,monospace;font-size:11px;line-height:1.6;background:#f8fafc;border:1px solid var(--line);border-radius:3px;padding:8px 10px;white-space:pre;overflow:hidden;color:#334155}
+.code .k{color:#1d4ed8}.code .s{color:#0f766e}.code .n{color:#b45309}.code .c{color:#94a3b8}
+.vbtns{display:flex;gap:5px;flex-wrap:wrap}
+.vbtn{border:1px solid var(--line);background:#fff;border-radius:2px;padding:4px 9px;font-size:11px;color:#475569}
+.vbtn.on{border-color:var(--blue);color:var(--blue);background:#f0f6ff}
+.flow{display:flex;align-items:center;gap:3px;flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 9px;overflow:hidden}
+.step{display:flex;align-items:center;gap:4px;font-size:11px;color:#475569;white-space:nowrap}
+.step b{width:15px;height:15px;flex:0 0 15px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-size:9px}
+.step.wait b{background:#f1f5f9;color:#94a3b8}
+.farr{color:#cbd5e1;font-size:11px}
+.veto{background:#fff7ed;border:1px solid #fed7aa;border-left:3px solid #ea580c;border-radius:3px;padding:8px 10px;font-size:12px;color:#7c2d12;line-height:1.7}
+.veto b{color:#c2410c}
+.warn{background:#fef2f2;border:1px solid #fecaca;border-left:3px solid var(--red);border-radius:3px;padding:8px 10px;font-size:12px;color:#7f1d1d;line-height:1.7}
+.warn b{color:#b91c1c}
+.chk{font-size:12px;display:flex;align-items:center;gap:6px;padding:2px 0;border-bottom:1px solid #f1f5f9}
+.chk:last-child{border:0}
+.chk i{width:14px;height:14px;flex:0 0 14px;border:1.5px solid #cbd5e1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9px;color:#94a3b8}
+.chk em{font-style:normal;color:var(--mut);margin-left:auto;font-size:11px}
+.cmx{width:100%;border-collapse:collapse;font-size:12px;text-align:center}
+.cmx th,.cmx td{border:1px solid var(--line);padding:7px 4px}
+.cmx th{background:#f8fafc;color:#475569;font-weight:600}
+.cmx td.dash{color:#94a3b8;background:#fafafa}
+.cmx td.hi{background:#f0f6ff;color:#1d4ed8;font-weight:600}
+.mini{font-size:11px;color:#94a3b8;margin-top:5px;line-height:1.6}
+.barrow{display:flex;align-items:center;gap:6px;font-size:11px;margin:5px 0;color:#475569}
+.barrow span{flex:0 0 84px}
+.barrow i{height:8px;background:linear-gradient(90deg,#bfdbfe,#60a5fa);border-radius:2px;display:block}
+.barrow b{font-weight:400;color:#94a3b8}
+/* audio waveform / spectrogram schematic */
+.wave{position:relative;height:96px;background:linear-gradient(#f8fafc,#fff);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.wave svg{width:100%;height:100%;display:block}
+.wavelab{position:absolute;left:7px;top:5px;font-size:10px;color:#94a3b8;background:rgba(255,255,255,.8);padding:1px 5px;border-radius:2px}
+.spec{position:relative;height:96px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.spec .gridbg{position:absolute;inset:0;background-color:#0f172a;background-image:linear-gradient(rgba(148,163,184,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.12) 1px,transparent 1px);background-size:14px 12px}
+.spec .blob{position:absolute;border-radius:40%;filter:blur(6px);opacity:.85}
+.spec .cap{position:absolute;left:7px;top:5px;color:#e2e8f0;font-size:10px}
+/* node graph for Agent / fusion */
+.node{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:3px;padding:7px 9px;background:#fff;font-size:12px;position:relative}
+.node b{width:18px;height:18px;flex:0 0 18px;border-radius:3px;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-size:10px}
+.node .nt{font-weight:600}
+.node .nd{font-size:10px;color:#94a3b8}
+.node.hot{border-color:#93c5fd;background:#f0f6ff}
+.node.warn{border-color:#fca5a5;background:#fef2f2}
+.node.warn b{background:#fee2e2;color:#b91c1c}
+.arrow{color:#cbd5e1;font-size:12px;text-align:center;line-height:12px}
+.zebra>div:nth-child(odd){background:#f8fafc}
+.quote{border-left:3px solid #93c5fd;background:#f8fafc;padding:6px 9px;font-size:11px;color:#475569;line-height:1.6;margin:4px 0;border-radius:0 3px 3px 0}
+.quote b{color:#1d4ed8}
+.tag{display:inline-block;font-size:10px;border-radius:2px;padding:1px 5px;background:#eef3fb;color:#1d4ed8;margin:1px 3px 1px 0}
+.tag.r{background:#fee2e2;color:#b91c1c}
+.tag.g{background:#dcfce7;color:#15803d}
+.tag.o{background:#fef3c7;color:#92400e}
+.big-stat{font-size:15px;font-weight:600;color:#1d4ed8}
+.conf{display:flex;height:20px;border-radius:3px;overflow:hidden;border:1px solid var(--line);font-size:10px;color:#fff;text-align:center;line-height:20px;margin:6px 0}
+.conf i{font-style:normal}
+.conf .c1{background:#dc2626;flex:0 0 20%}
+.conf .c2{background:#f59e0b;flex:0 0 20%}
+.conf .c3{background:#16a34a;flex:0 0 60%}
+</style></head><body><div class="pagetab">03-2 · 任务总览</div><div class="app"><aside class="side"><div class="brand">industrial-qc<b>03-2 工作台</b></div><a class="nav on" href="p1.html"><i></i>任务总览</a><a class="nav " href="p2.html"><i></i>预处理与特征</a><a class="nav " href="p3.html"><i></i>异常检测增强</a><a class="nav " href="p4.html"><i></i>噪声鲁棒性</a><a class="nav " href="p5.html"><i></i>跨工况泛化</a><a class="nav " href="p6.html"><i></i>统一音频API</a></aside><div class="main"><div class="top"><span>当前项目：industrial-quality-inspection · 03-2</span><span class="proj">feature/03-2-audio ▾</span><span class="ava">admin</span></div><div class="wrap"><div class="lead"><h1>工单03-2 · 水泵音频异常检测与跨工况泛化</h1><p>承接 02 Log-Mel+CNN 基线，完成五项任务：特征工程 → 模型增强 → 噪声鲁棒 → 跨工况 → 统一服务</p></div><div class="grid g5" style="flex:0 0 196px"><div class="card task"><div class="ttl"><span class="dot" style="background:#2563eb">1</span><b style="font-size:12px;color:#94a3b8">任务1</b></div><div style="font-size:13px;font-weight:600;margin-bottom:5px">预处理与特征工程</div><ul><li>解析 D04 音频与标签</li><li>统一采样率/声道/切片</li><li>STFT/Mel/MFCC 特征</li><li>记录预处理配置</li></ul><div class="ft">波形 + 三类频谱图</div></div><div class="card task"><div class="ttl"><span class="dot" style="background:#0891b2">2</span><b style="font-size:12px;color:#94a3b8">任务2</b></div><div style="font-size:13px;font-weight:600;margin-bottom:5px">异常检测模型增强</div><ul><li>复现 02 Log-Mel+CNN 基线</li><li>CNN / AutoEncoder 对比</li><li>异常分数设阈值</li><li>正常建模 vs 异常分类</li></ul><div class="ft">正常/异常 + 异常分数</div></div><div class="card task"><div class="ttl"><span class="dot" style="background:#7c3aed">3</span><b style="font-size:12px;color:#94a3b8">任务3</b></div><div style="font-size:13px;font-weight:600;margin-bottom:5px">噪声鲁棒性与微弱异常</div><ul><li>噪声增强实验</li><li>不同信噪比对比</li><li>时长/频率特征分析</li><li>误报漏报随阈值变化</li></ul><div class="ft">噪声前后检测对比</div></div><div class="card task"><div class="ttl"><span class="dot" style="background:#ea580c">4</span><b style="font-size:12px;color:#94a3b8">任务4</b></div><div style="font-size:13px;font-weight:600;margin-bottom:5px">跨工况泛化测试（选做）</div><ul><li>D05 环境/工况标签</li><li>训练域/测试域划分</li><li>D04 vs D05 对比</li><li>域适配/归一化</li></ul><div class="ft">未完成不得宣称泛化通过</div></div><div class="card task"><div class="ttl"><span class="dot" style="background:#16a34a">5</span><b style="font-size:12px;color:#94a3b8">任务5</b></div><div style="font-size:13px;font-weight:600;margin-bottom:5px">检测结果服务化</div><ul><li>统一 JSON 输出</li><li>分数与置信度分字段</li><li>推理耗时记录</li><li>供 03-3/03-4 调用</li></ul><div class="ft">FastAPI 接口 + 测试</div></div></div><div class="grid g6" style="flex:0 0 88px"><div class="card metric"><div class="lb">承接基线</div><div class="vl">1</div><div class="sb">Log-Mel + CNN</div></div><div class="card metric"><div class="lb">本单任务</div><div class="vl">5</div><div class="sb">预处理→泛化→服务</div></div><div class="card metric"><div class="lb">测试用例</div><div class="vl tx">A01—A10</div><div class="sb">至少 10 条</div></div><div class="card metric"><div class="lb">Commit/Review</div><div class="vl tx">≥12 / ≥2</div><div class="sb">工程过程证据</div></div><div class="card metric"><div class="lb">AI Prompt</div><div class="vl tx">≥3</div><div class="sb">含验证记录</div></div><div class="card metric"><div class="lb">D05 泛化</div><div class="vl tx">选做</div><div class="sb">未完成须留设计说明</div></div></div><div class="grid" style="grid-template-columns:1.3fr 1fr;flex:1;min-height:0"><section class="card" ><div class="ch"><span>输入输出依赖 · 03-2 → 03-3 / 03-4</span><span class="cr">03-0 §2.3</span></div><div class="cb"><table class="tbl"><thead><tr><th style="width:52px">子工单</th><th style="width:128px">输入</th><th style="width:128px">核心处理</th><th style="width:110px">输出</th></tr></thead><tbody><tr><td>03-1</td><td>D01/D02/D03 图像</td><td>视觉检测/测量</td><td>视觉质量结果</td></tr><tr class="hl"><td>03-2</td><td>D04/D05 音频 + 工况</td><td>音频增强/泛化</td><td>音频质量结果</td></tr><tr><td>03-3</td><td>03-1 + 03-2 + 配对</td><td>关联/融合/冲突</td><td>综合判定</td></tr><tr><td>03-4</td><td>检测结果 + 知识</td><td>VLM/RAG/Agent</td><td>诊断报告</td></tr></tbody></table><div class="mini">人工加噪样本属于增强测试数据，不得与真实采集数据混为一谈。</div></div></section><div class="grid" style="grid-template-rows:1fr 1fr"><section class="card" ><div class="ch"><span>验收红线 · 必须在界面与证据中规避</span><span class="cr">03-2 §六</span></div><div class="cb"><div class="veto"><b>03-2 一票否决项（5 条）</b><br>① 只展示音频频谱图，没有实际异常检测模型；② 训练与测试数据存在明显泄漏；③ 将人工加噪数据宣称为真实现场采集；④ 未区分异常分数与置信度；⑤ 没有对误报、漏报进行分析。</div></div></section><section class="card" ><div class="ch"><span>验收关卡 · 逐项留痕</span><span class="cr">状态待实测</span></div><div class="cb"><div class="chk"><i>·</i>AUROC/AUPRC/Recall/F1 ≥ Baseline<em>同一测试集对比</em></div><div class="chk"><i>·</i>异常类 Recall 必须统计<em>混淆矩阵</em></div><div class="chk"><i>·</i>≥3 种噪声强度/信噪比测试<em>性能变化曲线</em></div><div class="chk"><i>·</i>音频文件推理接口通过<em>接口测试</em></div><div class="chk"><i>·</i>≥10 条测试用例<em>自动化结果</em></div><div class="chk"><i>·</i>12 Commit / 2 Review / 3 Prompt<em>Git + AI 记录</em></div></div></section></div></div></div><div class="honest">原型界面 · 所有指标为占位示意，须由真实测试集实测填充；<b>一票否决：只画频谱无检测模型 · 训练测试泄漏 · 增强噪声冒充真实采集 · 异常分数与置信度混用 · 无误报漏报分析</b></div></div></div><script>if(location.pathname.endsWith('index.html')){var m=location.search.match(/p=(\d)/);if(m&&m[1]!=='1')location.replace('p'+m[1]+'.html')}
+function pick(el){var p=el.parentNode;p.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});el.classList.add('on')}
+function sel(el){var p=el.parentNode;p.querySelectorAll('.vbtn').forEach(function(x){x.classList.remove('on')});el.classList.add('on')}
+</script></body></html>

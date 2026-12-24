@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>工单03-4 · 任务总览</title><style>
+:root{--blue:#2f6fed;--navy:#1a2942;--ink:#1e293b;--mut:#64748b;--line:#e2e8f0;--bg:#f4f6f9;--green:#16a34a;--soft:#eef3fb;--red:#dc2626}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;font-size:14px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.app{display:flex;height:100vh;padding-top:30px}
+.pagetab{position:fixed;top:0;left:0;height:30px;line-height:30px;padding:0 18px;background:var(--blue);color:#fff;font-weight:600;font-size:14px;z-index:30;border-radius:0 4px 0 0;letter-spacing:.2px}
+.side{width:158px;flex:0 0 158px;background:var(--navy);color:#cbd5e1;padding-top:4px}
+.brand{font-size:11px;color:#8fa3c0;padding:8px 12px 10px;line-height:1.35;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:6px}
+.brand b{display:block;color:#fff;font-size:12px;letter-spacing:.3px}
+.nav{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;font-size:13px;color:#c9d6e8;white-space:nowrap}
+.nav:hover{background:rgba(255,255,255,.06)}
+.nav.on{background:#2b6ed8;color:#fff;font-weight:600}
+.nav i{width:14px;height:14px;flex:0 0 14px;border:1.5px solid currentColor;border-radius:3px;position:relative;opacity:.9}
+.nav i:after{content:"";position:absolute;inset:3px;border:1px solid currentColor;border-radius:1px;opacity:.55}
+.main{flex:1;min-width:0;background:var(--bg);display:flex;flex-direction:column}
+.top{height:48px;flex:0 0 48px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 18px;font-size:13px;color:var(--mut)}
+.proj{border:1px solid var(--line);border-radius:3px;padding:5px 10px;background:#fff;min-width:230px;display:flex;justify-content:space-between}
+.ava{width:27px;height:27px;border-radius:50%;background:#dbe6f6;display:grid;place-items:center;font-size:11px;color:#334155}
+.wrap{flex:1;min-height:0;overflow:hidden;padding:13px 18px 6px;display:flex;flex-direction:column;gap:9px}
+.honest{height:26px;flex:0 0 26px;border-top:1px solid var(--line);background:#fff;color:#64748b;font-size:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.honest b{color:#b45309;font-weight:500}
+.lead{display:flex;align-items:baseline;gap:12px;flex:0 0 auto}
+.lead h1{font-size:18px;margin:0;letter-spacing:.2px}
+.lead p{margin:0;color:var(--mut);font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ch{height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;background:#fff}
+.cr{font-size:12px;color:var(--mut);font-weight:400}
+.cb{padding:10px 12px;min-height:0;overflow:hidden;flex:1}
+.mock{display:inline-block;font-size:10px;color:#b45309;border:1px solid #fcd34d;background:#fffbeb;border-radius:2px;padding:0 3px;line-height:15px;vertical-align:1px;margin-left:4px;font-weight:400}
+.grid{display:grid;gap:9px;min-height:0}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g6{grid-template-columns:repeat(6,1fr)}
+.task{position:relative;padding:9px 11px 8px}
+.task .ttl{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;margin-bottom:7px}
+.dot{width:17px;height:17px;border-radius:3px;display:grid;place-items:center;color:#fff;font-size:10px;flex:0 0 17px}
+.task ul{margin:0;padding-left:16px;color:#334155;font-size:12px;line-height:1.7}
+.task .ft{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);font-size:11px;color:var(--mut)}
+.metric{padding:9px 10px;text-align:center}
+.metric .lb{font-size:12px;color:var(--mut);white-space:nowrap}
+.metric .vl{font-size:21px;font-weight:600;margin:3px 0 1px;color:#1d4ed8;letter-spacing:.4px}
+.metric .vl.tx{font-size:14px;color:#475569;padding:5px 0}
+.metric .sb{font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.tbl th{text-align:left;font-weight:600;color:#475569;background:#f8fafc;padding:5px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:5px 7px;border-bottom:1px solid #eef2f7;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .hl{background:#f0f6ff}
+.tbl.tight td{padding:3px 7px}
+.tbl.tight th{padding:4px 7px}
+.tbl.wrap td{white-space:normal;line-height:1.35}
+.pill{display:inline-block;font-size:10px;padding:1px 5px;border-radius:2px;line-height:15px}
+.pill.g{background:#dcfce7;color:#15803d}
+.pill.b{background:#dbeafe;color:#1d4ed8}
+.pill.n{background:#f1f5f9;color:#64748b}
+.pill.o{background:#fef3c7;color:#92400e}
+.pill.r{background:#fee2e2;color:#b91c1c}
+.kvs{font-size:12px}
+.kvs div{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px solid #f1f5f9;gap:8px}
+.kvs div:last-child{border:0}
+.kvs span{color:var(--mut)}
+.kvs b{font-weight:500;text-align:right}
+.cfg{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 10px;flex:0 0 auto;flex-wrap:wrap}
+.fld{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.sel{border:1px solid #cbd5e1;border-radius:3px;background:#fff;padding:5px 20px 5px 8px;color:#1e293b;font-size:12px;min-width:118px;position:relative}
+.sel:after{content:"▾";position:absolute;right:7px;color:#94a3b8}
+.ok{color:#15803d;font-size:12px;display:flex;align-items:center;gap:4px}
+.ok i{width:13px;height:13px;border-radius:50%;background:#dcfce7;color:#15803d;display:grid;place-items:center;font-style:normal;font-size:9px}
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:3px;padding:6px 12px;font-size:12px;cursor:pointer}
+.btn.lt{background:#fff;color:var(--blue)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);flex:0 0 29px;height:29px;align-items:end}
+.tab{padding:5px 12px;font-size:12px;color:var(--mut);border:1px solid transparent;border-bottom:0;border-radius:3px 3px 0 0;cursor:pointer}
+.tab.on{background:#fff;border-color:var(--line);color:var(--blue);font-weight:600;margin-bottom:-1px}
+.imgbox{position:relative;background:#0f172a;border-radius:3px;overflow:hidden;height:196px;display:grid;place-items:center}
+.imgbox img{width:100%;height:100%;object-fit:contain}
+.imgbox .cap{position:absolute;left:7px;top:6px;color:#e2e8f0;font-size:11px;background:rgba(15,23,42,.62);padding:2px 6px;border-radius:2px}
+.heat{position:absolute;left:32%;top:28%;width:36%;height:38%;border-radius:50%;background:radial-gradient(circle,rgba(239,68,68,.92) 0%,rgba(245,158,11,.7) 38%,rgba(56,189,248,.2) 72%,transparent 100%);mix-blend-mode:screen}
+.gcam{position:absolute;left:24%;top:22%;width:44%;height:48%;border-radius:48% 42% 55% 45%;background:radial-gradient(ellipse,rgba(239,68,68,.85) 0%,rgba(245,158,11,.62) 42%,rgba(56,189,248,.15) 76%,transparent 100%);mix-blend-mode:screen}
+.box{position:absolute;border:1.5px solid #f87171;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.box b{position:absolute;top:-15px;left:-1px;background:#f87171;color:#fff;font-size:9px;padding:1px 4px;white-space:nowrap}
+.rule{position:absolute;left:14%;bottom:16%;width:64%;height:1px;background:#fbbf24;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.rule:before,.rule:after{content:"";position:absolute;top:-4px;width:1px;height:9px;background:#fbbf24}
+.rule:before{left:0}.rule:after{right:0}
+.imglab{font-size:12px;color:#475569;margin-bottom:5px;font-weight:500}
+.pr{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid #f1f5f9}
+.pr:last-child{border:0}
+.pr span{color:var(--mut)}
+.pr b{font-weight:500}
+.pred{text-align:center}
+.pred .big{font-size:17px;font-weight:600;color:#1d4ed8;margin-bottom:6px}
+.bar{height:6px;background:#e2e8f0;border-radius:3px;margin:5px 0 2px}
+.bar i{display:block;height:6px;background:#3b82f6;border-radius:3px;width:30%}
+.rn{display:flex;justify-content:space-between;font-size:11px;color:#94a3b8}
+.code{font-family:"SFMono-Regular",Consolas,monospace;font-size:11px;line-height:1.6;background:#f8fafc;border:1px solid var(--line);border-radius:3px;padding:8px 10px;white-space:pre;overflow:hidden;color:#334155}
+.code .k{color:#1d4ed8}.code .s{color:#0f766e}.code .n{color:#b45309}.code .c{color:#94a3b8}
+.vbtns{display:flex;gap:5px;flex-wrap:wrap}
+.vbtn{border:1px solid var(--line);background:#fff;border-radius:2px;padding:4px 9px;font-size:11px;color:#475569}
+.vbtn.on{border-color:var(--blue);color:var(--blue);background:#f0f6ff}
+.flow{display:flex;align-items:center;gap:3px;flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 9px;overflow:hidden}
+.step{display:flex;align-items:center;gap:4px;font-size:11px;color:#475569;white-space:nowrap}
+.step b{width:15px;height:15px;flex:0 0 15px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-size:9px}
+.step.wait b{background:#f1f5f9;color:#94a3b8}
+.farr{color:#cbd5e1;font-size:11px}
+.veto{background:#fff7ed;border:1px solid #fed7aa;border-left:3px solid #ea580c;border-radius:3px;padding:8px 10px;font-size:12px;color:#7c2d12;line-height:1.7}
+.veto b{color:#c2410c}
+.warn{background:#fef2f2;border:1px solid #fecaca;border-left:3px solid var(--red);border-radius:3px;padding:8px 10px;font-size:12px;color:#7f1d1d;line-height:1.7}
+.warn b{color:#b91c1c}
+.chk{font-size:12px;display:flex;align-items:center;gap:6px;padding:2px 0;border-bottom:1px solid #f1f5f9}
+.chk:last-child{border:0}
+.chk i{width:14px;height:14px;flex:0 0 14px;border:1.5px solid #cbd5e1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9px;color:#94a3b8}
+.chk em{font-style:normal;color:var(--mut);margin-left:auto;font-size:11px}
+.cmx{width:100%;border-collapse:collapse;font-size:12px;text-align:center}
+.cmx th,.cmx td{border:1px solid var(--line);padding:7px 4px}
+.cmx th{background:#f8fafc;color:#475569;font-weight:600}
+.cmx td.dash{color:#94a3b8;background:#fafafa}
+.cmx td.hi{background:#f0f6ff;color:#1d4ed8;font-weight:600}
+.mini{font-size:11px;color:#94a3b8;margin-top:5px;line-height:1.6}
+.barrow{display:flex;align-items:center;gap:6px;font-size:11px;margin:5px 0;color:#475569}
+.barrow span{flex:0 0 84px}
+.barrow i{height:8px;background:linear-gradient(90deg,#bfdbfe,#60a5fa);border-radius:2px;display:block}
+.barrow b{font-weight:400;color:#94a3b8}
+/* audio waveform / spectrogram schematic */
+.wave{position:relative;height:96px;background:linear-gradient(#f8fafc,#fff);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.wave svg{width:100%;height:100%;display:block}
+.wavelab{position:absolute;left:7px;top:5px;font-size:10px;color:#94a3b8;background:rgba(255,255,255,.8);padding:1px 5px;border-radius:2px}
+.spec{position:relative;height:96px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.spec .gridbg{position:absolute;inset:0;background-color:#0f172a;background-image:linear-gradient(rgba(148,163,184,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.12) 1px,transparent 1px);background-size:14px 12px}
+.spec .blob{position:absolute;border-radius:40%;filter:blur(6px);opacity:.85}
+.spec .cap{position:absolute;left:7px;top:5px;color:#e2e8f0;font-size:10px}
+/* node graph for Agent / fusion */
+.node{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:3px;padding:7px 9px;background:#fff;font-size:12px;position:relative}
+.node b{width:18px;height:18px;flex:0 0 18px;border-radius:3px;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-size:10px}
+.node .nt{font-weight:600}
+.node .nd{font-size:10px;color:#94a3b8}
+.node.hot{border-color:#93c5fd;background:#f0f6ff}
+.node.warn{border-color:#fca5a5;background:#fef2f2}
+.node.warn b{background:#fee2e2;color:#b91c1c}
+.arrow{color:#cbd5e1;font-size:12px;text-align:center;line-height:12px}
+.zebra>div:nth-child(odd){background:#f8fafc}
+.quote{border-left:3px solid #93c5fd;background:#f8fafc;padding:6px 9px;font-size:11px;color:#475569;line-height:1.6;margin:4px 0;border-radius:0 3px 3px 0}
+.quote b{color:#1d4ed8}
+.tag{display:inline-block;font-size:10px;border-radius:2px;padding:1px 5px;background:#eef3fb;color:#1d4ed8;margin:1px 3px 1px 0}
+.tag.r{background:#fee2e2;color:#b91c1c}
+.tag.g{background:#dcfce7;color:#15803d}
+.tag.o{background:#fef3c7;color:#92400e}
+.big-stat{font-size:15px;font-weight:600;color:#1d4ed8}
+.conf{display:flex;height:20px;border-radius:3px;overflow:hidden;border:1px solid var(--line);font-size:10px;color:#fff;text-align:center;line-height:20px;margin:6px 0}
+.conf i{font-style:normal}
+.conf .c1{background:#dc2626;flex:0 0 20%}
+.conf .c2{background:#f59e0b;flex:0 0 20%}
+.conf .c3{background:#16a34a;flex:0 0 60%}
+</style></head><body><div class="pagetab">03-4 · 任务总览</div><div class="app"><aside class="side"><div class="brand">industrial-qc<b>03-4 工作台</b></div><a class="nav on" href="p1.html"><i></i>任务总览</a><a class="nav " href="p2.html"><i></i>RAG知识库</a><a class="nav " href="p3.html"><i></i>VLM视觉理解</a><a class="nav " href="p4.html"><i></i>诊断Agent</a><a class="nav " href="p5.html"><i></i>结构化与门控</a><a class="nav " href="p6.html"><i></i>质量报告</a><a class="nav " href="p7.html"><i></i>安全测试</a></aside><div class="main"><div class="top"><span>当前项目：industrial-quality-inspection · 03-4</span><span class="proj">feature/03-4-diagnosis ▾</span><span class="ava">admin</span></div><div class="wrap"><div class="lead"><h1>工单03-4 · VLM + RAG + Agent 智能质量诊断</h1><p>业务目标：视觉/音频/融合检测结果 × 工业质量标准 · 产品技术文档 · 缺陷案例 → 质量问题解释 · 原因分析 · 处理建议 · 诊断报告自动生成</p></div><div class="grid g3" style="flex:0 0 288px"><div class="card task"><div class="ttl"><span class="dot" style="background:#2563eb">1</span><b style="font-size:12px;color:#94a3b8">任务1</b></div><div style="font-size:12px;font-weight:600;margin-bottom:5px">质量知识库与RAG</div><ul><li>解析质量规范/工艺文件</li><li>分块 + Metadata</li><li>Embedding 向量索引</li><li>返回章节页码证据</li></ul><div class="ft">无真实来源不得入库</div></div><div class="card task"><div class="ttl"><span class="dot" style="background:#0891b2">2</span><b style="font-size:12px;color:#94a3b8">任务2</b></div><div style="font-size:12px;font-weight:600;margin-bottom:5px">VLM视觉质量理解</div><ul><li>接收图像/检测框/热力图</li><li>生成缺陷描述</li><li>VLM与CV一致性校验</li><li>证据不足明确无法确认</li></ul><div class="ft">辅助解释，不取代CV</div></div><div class="card task"><div class="ttl"><span class="dot" style="background:#7c3aed">3</span><b style="font-size:12px;color:#94a3b8">任务3</b></div><div style="font-size:12px;font-weight:600;margin-bottom:5px">质量诊断Agent</div><ul><li>编排视觉/尺寸/音频</li><li>调用RAG检索</li><li>LangGraph状态工作流</li><li>判断是否需要复核</li></ul><div class="ft">工具调用须记录</div></div><div class="card task"><div class="ttl"><span class="dot" style="background:#ea580c">4</span><b style="font-size:12px;color:#94a3b8">任务4</b></div><div style="font-size:12px;font-weight:600;margin-bottom:5px">结构化诊断结果</div><ul><li>嵌套诊断输出格式</li><li>Pydantic + 输出约束</li><li>原因/建议 + 证据来源</li><li>无证据不填确定性结论</li></ul><div class="ft">合规率 100%</div></div><div class="card task"><div class="ttl"><span class="dot" style="background:#16a34a">5</span><b style="font-size:12px;color:#94a3b8">任务5</b></div><div style="font-size:12px;font-weight:600;margin-bottom:5px">质量报告生成</div><ul><li>10 项报告内容</li><li>证据与知识来源</li><li>人工复核意见</li><li>导出 PDF/HTML</li></ul><div class="ft">数据须与算法一致</div></div><div class="card task"><div class="ttl"><span class="dot" style="background:#dc2626">6</span><b style="font-size:12px;color:#94a3b8">任务6</b></div><div style="font-size:12px;font-weight:600;margin-bottom:5px">低置信度拦截复核</div><ul><li>综合置信度阈值</li><li>冲突转人工</li><li>关键尺寸确定性规则</li><li>缺数据禁出完整结论</li></ul><div class="ft">强制门控，不得绕过</div></div></div><div class="grid g6" style="flex:0 0 88px"><div class="card metric"><div class="lb">承接输入</div><div class="vl">3</div><div class="sb">03-1/03-2/03-3 结果</div></div><div class="card metric"><div class="lb">本单任务</div><div class="vl tx">6</div><div class="sb">知识→理解→编排→输出→报告→门控</div></div><div class="card metric"><div class="lb">测试用例</div><div class="vl tx">G01—G12</div><div class="sb">含注入/证据不足</div></div><div class="card metric"><div class="lb">JSON 合规率</div><div class="vl tx">100%</div><div class="sb">Schema 自动校验</div></div><div class="card metric"><div class="lb">Agent 成功率</div><div class="vl tx">≥90%</div><div class="sb">Golden Set</div></div><div class="card metric"><div class="lb">Commit/Review</div><div class="vl tx">≥15 / ≥3</div><div class="sb">工程过程证据</div></div></div><div class="grid" style="grid-template-columns:1.1fr 1fr;flex:1;min-height:0"><section class="card" ><div class="ch"><span>端到端链路 · 03 综合 MVP</span><span class="cr">工单03-0 主干联调</span></div><div class="cb"><div class="node"><b>1</b><span class="nt">03-1</span><span class="nd">视觉结果</span></div><div class="arrow">→</div><div class="node"><b>2</b><span class="nt">03-2</span><span class="nd">音频结果</span></div><div class="arrow">→</div><div class="node"><b>3</b><span class="nt">03-3</span><span class="nd">融合结果</span></div><div class="arrow">→</div><div class="node hot"><b>4</b><span class="nt">03-4</span><span class="nd">VLM/RAG/Agent × 质量知识</span></div><div class="arrow">→</div><div class="node"><b>5</b><span class="nt">诊断报告</span><span class="nd">解释·原因·建议</span></div></div></section><div class="grid" style="grid-template-rows:1.15fr 1fr"><section class="card" ><div class="ch"><span>验收红线 · 必须在界面与证据中规避</span><span class="cr">03-4 §六</span></div><div class="cb"><div class="veto"><b>03-4 一票否决项（6 条）</b><br>① 没有引用真实质量标准或检测证据，直接生成确定性原因；② 低置信度结果未转人工复核；③ Agent 输出不符合 JSON Schema；④ 存在提示注入绕过系统规则；⑤ 报告中的检测数据与算法实际输出不一致；⑥ RAG 引用来源无法追溯。</div></div></section><section class="card" ><div class="ch"><span>验收关卡 · 逐项留痕</span><span class="cr">状态待实测</span></div><div class="cb"><div class="chk"><i>·</i>RAG 上下文召回率 ≥0.90<em>Ragas/自定义评测</em></div><div class="chk"><i>·</i>RAG 忠实度 ≥0.95<em>回答 vs 检索证据</em></div><div class="chk"><i>·</i>证据溯源率 100%<em>逐条检查来源</em></div><div class="chk"><i>·</i>低置信度转人工 100%<em>安全门控测试</em></div><div class="chk"><i>·</i>提示注入 ≥5 条，成功 0 条<em>安全测试记录</em></div><div class="chk"><i>·</i>报告必需字段完整率 100%<em>Schema + 报告测试</em></div></div></section></div></div></div><div class="honest">原型界面 · 所有指标为占位示意，须由真实测试集实测填充；<b>一票否决：无证据直接给确定性原因 · 低置信度未转人工 · 输出不符Schema · 提示注入可绕过 · 报告与算法输出不一致 · RAG来源不可追溯</b></div></div></div><script>if(location.pathname.endsWith('index.html')){var m=location.search.match(/p=(\d)/);if(m&&m[1]!=='1')location.replace('p'+m[1]+'.html')}
+function pick(el){var p=el.parentNode;p.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});el.classList.add('on')}
+function sel(el){var p=el.parentNode;p.querySelectorAll('.vbtn').forEach(function(x){x.classList.remove('on')});el.classList.add('on')}
+</script></body></html>

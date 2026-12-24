@@ -50,3 +50,8 @@ python tests/browser03.py
 ~~~
 
 最后一条需要 8033 服务在线。端到端测试检查 Moondream 实际可用，离线禁用时该项会失败。保留真实失败记录。分支与审查见 [PR 列表](https://github.com/xiaole-git007/gongdan3/pulls?q=is%3Apr)。自动合并未经独立人工评审。
+
+## 合并后的本地筛查
+
+工作台左上角可切换「模型推理」和「本地筛查」。后者支持自有文件上传、两点标定测量、音频波形、浏览器复核、六个模拟样例以及 25 页工单原型。打开 /?mode=local#upload 直接上传，/?mode=local#references 查看原型。双击 frontend/index.html 支持离线使用。本地筛查采用灰度标准差、像素距离和峰均比，不调用训练模型。样本及复核按浏览器来源存储在 IndexedDB 的 IndustrialQC-v1。离线文件、HTTP 本地筛查与模型推理的历史分开保存。老用户请从原路径的兼容入口查看旧记录。
+浏览器验收脚本为 tests/browser_local.py 和 tests/browser03.py。需要本机 8033 端口服务运行。
