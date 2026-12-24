@@ -27,3 +27,13 @@ __pycache__/
 web/vue.js
 *.log
 *.cmd
+!.env.example
+*.npz
+*.npy
+*.jpg
+*.jpeg
+*.tar*
+*.bin
+*.safetensors
+*.key
+.pytest_cache/
