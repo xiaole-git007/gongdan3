@@ -1,0 +1,1 @@
+{"version":"03.2.0","seed":42,"snr":[20,10,0],"quantile":0.95,"neighbors":5,"epsilon":0.01,"train":"D04 train normal","validation":"D04 val normal","test":"D04 and D05 golden v1.0","noise_count":200}
