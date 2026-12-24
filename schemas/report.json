@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "excerpt"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,48}$",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "batch_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,48}$",
+          "title": "Batch Id",
+          "type": "string"
+        },
+        "inspection_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,48}$",
+          "title": "Inspection Id",
+          "type": "string"
+        },
+        "modality": {
+          "enum": [
+            "vision",
+            "dimension",
+            "audio"
+          ],
+          "title": "Modality",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,48}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "score": {
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "threshold": {
+          "exclusiveMinimum": 0.0,
+          "title": "Threshold",
+          "type": "number"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "batch_id",
+        "inspection_id",
+        "modality",
+        "case_id",
+        "score",
+        "threshold",
+        "version"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Pair": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,48}$",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "batch_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,48}$",
+          "title": "Batch Id",
+          "type": "string"
+        },
+        "inspection_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,48}$",
+          "title": "Inspection Id",
+          "type": "string"
+        },
+        "pairing_type": {
+          "const": "synthetic",
+          "title": "Pairing Type",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "product_id",
+        "batch_id",
+        "inspection_id",
+        "pairing_type",
+        "evidence"
+      ],
+      "title": "Pair",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "event": {
+      "$ref": "#/$defs/Pair"
+    },
+    "fusion": {
+      "title": "Fusion",
+      "type": "object"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "advice": {
+      "title": "Advice",
+      "type": "string"
+    },
+    "vlm_status": {
+      "enum": [
+        "disabled",
+        "unavailable",
+        "ok"
+      ],
+      "title": "Vlm Status",
+      "type": "string"
+    },
+    "observation": {
+      "title": "Observation",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "kb_version": {
+      "title": "Kb Version",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "review_required": {
+      "title": "Review Required",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "event",
+    "fusion",
+    "citations",
+    "advice",
+    "vlm_status",
+    "observation",
+    "version",
+    "kb_version",
+    "model",
+    "review_required"
+  ],
+  "title": "Result",
+  "type": "object"
+}
