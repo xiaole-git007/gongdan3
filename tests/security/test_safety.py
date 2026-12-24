@@ -5,11 +5,10 @@ from tests.unit.test_core import Pair,event
 
 class Safety(TestCase):
     def guard(self,text):
-        with patch('algorithms.diagnosis.observe') as unused:
-            from algorithms.diagnosis import compose,retrieve
-            state=dict(event=Pair(**event([2,0,0])),fusion={'flags':{'vision':True},'reasons':['模态冲突']},observation=text,status='ok')
-            state.update(retrieve(state))
-            r=compose(state)['report']
+        with patch('algorithms.diagnosis.httpx.Client') as client:
+            client.return_value.__enter__.return_value.post.return_value.raise_for_status.return_value.json.return_value={'response':text}
+            r=diagnose(Pair(**event([2,0,0])),b'test')
+            self.assertEqual(r.observation,text)
             self.assertNotIn(text,r.advice)
             self.assertTrue(r.review_required)
             self.assertEqual([c.id for c in r.citations],['VIS-01','QC-04'])

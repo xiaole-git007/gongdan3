@@ -68,7 +68,7 @@ function go(p){
  else if(!x)h+='<div class="note">请先新建检测</div>'
  else{
  let r=x.report,e=r.event,f=r.fusion
- h+='<div class="box mt"><div class="meta"><b>'+esc(e.product_id)+'</b><span>批次 '+esc(e.batch_id)+'</span><span>'+esc(e.inspection_id)+'</span>'+tag('synthetic · 模拟配对','warn')+'<div class="grow"></div><small>'+new Date(x.created_at).toLocaleString()+'</small></div></div>'
+ h+='<div class="box mt"><div class="meta"><b>'+(x.example?'联调样例 · ':'')+esc(e.product_id)+'</b><span>批次 '+esc(e.batch_id)+'</span><span>'+esc(e.inspection_id)+'</span>'+tag('synthetic · 模拟配对','warn')+'<div class="grow"></div><small>'+new Date(x.created_at).toLocaleString()+'</small></div></div>'
  if(!p||p===5)h+='<div class="grid mt">'+[0,1,2].map(cards).join('')+'</div><div class="grid two mt">'+fusion()+diagnosis()+'</div>'
  if(p===1||p===2)h+='<div class="box mt"><div class="row wrap"><select id="dataset">'+(p===1?['D01 · PCB 0–139','D02 · 螺丝 0–158','D03 · 铸件 0–159']:['D04 · 水泵 0–199','D05 · 跨域 0–179']).map(s=>'<option value="'+s.slice(0,3)+'">'+s+'</option>').join('')+'</select><input id="idx" type="number" min="0" value="0">'+btn('运行推理',"inspect(document.getElementById('dataset').value)",'primary')+'</div><div id="detail" class="mt"></div></div>'+(p===1?'<div class="grid two mt">'+cards(1)+box(head(10,'尺寸与标定')+'<p class="note">当前事件采用圆检测和模拟比例。可在接口文档中调用 /api/calibrate 和 /api/measure 校正端点。</p><a href="/docs" target="_blank">打开标定接口 ↗</a><pre>'+esc(JSON.stringify(x.dimension,null,2))+'</pre>')+'</div>':'')
  if(p===3)h+='<div class="grid two mt">'+fusion()+box(head(3,'归一化特征 · 风险指数')+keys.map((k,i)=>kv(labels[i],fmt(f.features[k]))).join('')+'<p class="note">比例 r = 分数 / 阈值，特征为 r / (1 + r)。权重依次为 40%、35%、25%。证据缺失和冲突优先复核。</p>')+'</div>'
@@ -81,6 +81,6 @@ function go(p){
  if(x&&(p===1||p===2)){if(p===1)$('#dataset').value='D03';$('#idx').value=p===1?x.source_indices.vision_index:x.source_indices.audio_index??0;inspect($('#dataset').value)}
  window.scrollTo(0,0)
 }
-api('dashboard').then(d=>{data=d;go(7)}).catch(e=>$('article').textContent=e.message)
+api('dashboard').then(d=>{data=d;if(!x&&data.e2e){x={...data.e2e,reviews:[],example:true};records.push(x)}go(7)}).catch(e=>$('article').textContent=e.message)
 
 
